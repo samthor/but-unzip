@@ -1,5 +1,6 @@
 import { unzip } from '../index.node.min.mjs';
 import * as fs from 'node:fs';
+import * as zlib from 'node:zlib';
 import test from 'node:test';
 import * as assert from 'node:assert';
 
@@ -20,6 +21,19 @@ test('unzip bytes', async () => {
 
   const file = await out[0]?.read();
   assert.strictEqual(new TextDecoder().decode(file), 'Hello!\n');
+  assert.strictEqual(out[0]?.size, file.length);
+  assert.strictEqual(out[0]?.crc, zlib.crc32(file));
+});
+
+test('rejects encrypted entry', () => {
+  const b = new Uint8Array(fs.readFileSync('./test/testfile.zip'));
+  // locate central directory header and set encryption flag bit 0
+  const cd = new DataView(b.buffer, b.byteOffset).getUint32(b.length - 6, true);
+  b[cd + 8] |= 1;
+
+  const out = unzip(b);
+  assert.strictEqual(out.length, 1);
+  assert.throws(() => out[0]?.read(), /but-unzip~1/);
 });
 
 test('unzip zip64', async () => {

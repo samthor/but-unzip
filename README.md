@@ -1,12 +1,12 @@
 # but-unzip
 
 small unzip library.
-~666 bytes for Node 😈,
-and ~755^ bytes for browsers, _before_ gzip.
+~577 bytes for Node,
+and ~666^ bytes for browsers 😈, _before_ gzip.
 
-^95% of browsers support [the decompression API](https://caniuse.com/mdn-api_decompressionstream), which in 2026, is effectively all your users.
+^96% of browsers support [the decompression API](https://caniuse.com/mdn-api_decompressionstream), which in 2026, is essentially _all your users_.
 <small>
-For niche use cases, you should import `pako`.
+For niche use cases, you could import `pako`.
 </small>
 
 ## Usage
@@ -33,7 +33,7 @@ const bytes = fs.readFileSync('somezip.zip');
 
 // iterate through all entries
 for (const entry of iter(bytes)) {
-  console.info(entry.name, entry.comment);
+  console.info(entry.name, entry.comment, entry.size);
   const bytes = await entry.read();
   // do something with bytes
 }
@@ -43,7 +43,7 @@ Just like that!
 
 #### Provide inflate function
 
-If you're worried about maximum compatibility, add `pako` as a dependency and include its `inflateRaw` method:
+If you're absolutely paranoid about maximum compatibility, add `pako` as a dependency and include its `inflateRaw` method:
 
 ```js
 import { unzip, inflateRaw as platformInflateRaw } from 'but-unzip';
@@ -55,7 +55,7 @@ async function decompressUint8Array(zipBytes) {
 }
 ```
 
-Again, this is for a tiny minority of users who can't practically use the modern web _anyway_.
+Again, this is for an absolutely tiny minority of users who are effectively locked out of the modern web _anyway_.
 
 ## Notes
 
@@ -64,6 +64,6 @@ Again, this is for a tiny minority of users who can't practically use the modern
 
 * Like literally every zip library that exists, this only supports compression types 0 (store) and 8 (deflate).
 
-* If you're handling user data and it could be really big, use a `Worker`.
-  But also, the compression API is `async` and doesn't block your main thread.
-  YMMV!
+* The compression APIs used are async and don't block your main thread.
+  But maybe you should use a `Worker`!
+  YMMV.

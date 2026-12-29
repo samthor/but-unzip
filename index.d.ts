@@ -25,6 +25,8 @@ export function unzip(
  * which'll give either `Uint8Array` _or_ `Promise<Uint8Array>` (as it's possible to be sync).
  */
 export type ZipItem = {
+  size: number;
+  crc: number;
   filename: string;
   comment: string;
   read: () => Promise<Uint8Array> | Uint8Array;

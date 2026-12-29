@@ -20,7 +20,7 @@
   },
   "type": "module",
   "name": "but-unzip",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "tiny (<1k) unzip for node/browser",
   "scripts": {
     "test": "node --test",

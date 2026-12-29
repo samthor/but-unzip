@@ -5,9 +5,14 @@ import * as fs from 'fs';
 
 for (const platform of ['node', 'browser']) {
   // compile twice lol
-  childProcess.execSync(`esbuild --format=esm --minify --bundle --tree-shaking=true --platform=${platform} src/index.ts > index.${platform}-firstpass.min.mjs`);
-  childProcess.execSync(`esbuild --format=esm --minify --platform=${platform} index.${platform}-firstpass.min.mjs > index.${platform}.min.mjs`);
+  const firstPass = childProcess.execSync(
+    `esbuild --format=esm --minify --bundle --tree-shaking=true --platform=${platform} src/index.ts`,
+  );
+  const out = childProcess
+    .execSync(`esbuild --format=esm --minify --platform=${platform}`, { input: firstPass })
+    .toString()
+    .trimEnd();
 
-  const stat = fs.statSync(`index.${platform}.min.mjs`);
-  console.info(platform, '=>', stat.size);
+  fs.writeFileSync(`index.${platform}.min.mjs`, out);
+  console.info(platform, '=>', Buffer.byteLength(out));
 }
